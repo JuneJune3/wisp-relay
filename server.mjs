@@ -1,5 +1,6 @@
 import http from "node:http";
-import { WispServer } from "wisp-server-node";
+import pkg from "wisp-server-node";
+const { WispServer } = pkg;
 
 const wisp = new WispServer();
 const PORT = process.env.PORT || 3000;
