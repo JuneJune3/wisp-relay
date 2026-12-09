@@ -1,12 +1,9 @@
 import http from "node:http";
-import pkg from "wisp-server-node";
-const { WispServer } = pkg;
+import { server as wisp } from "@mercuryworkshop/wisp-js/server";
 
-const wisp = new WispServer();
 const PORT = process.env.PORT || 3000;
 
 const server = http.createServer((req, res) => {
-  // Health check endpoint
   if (req.url === "/health") {
     res.writeHead(200, {
       "Content-Type": "text/plain",
@@ -16,7 +13,6 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // CORS preflight
   if (req.method === "OPTIONS") {
     res.writeHead(204, {
       "Access-Control-Allow-Origin": "*",
@@ -35,7 +31,6 @@ const server = http.createServer((req, res) => {
 });
 
 server.on("upgrade", (req, socket, head) => {
-  // Allow all origins for WebSocket upgrade
   wisp.routeRequest(req, socket, head);
 });
 
